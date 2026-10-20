@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-20",
+  "compiler": "Zig 0.13.0",
+  "offline_runtime": "Windows x86-64",
+  "tests": [
+    {
+      "name": "control_codec_test",
+      "build": "pass",
+      "run": "pass"
+    },
+    {
+      "name": "control_transport_test",
+      "build": "pass",
+      "run": "pass"
+    },
+    {
+      "name": "json_test",
+      "build": "pass",
+      "run": "pass"
+    },
+    {
+      "name": "ui_transport_test",
+      "build": "pass",
+      "run": "pass"
+    },
+    {
+      "name": "profile_test",
+      "build": "pass",
+      "run": "pass"
+    },
+    {
+      "name": "stream_transport_test",
+      "build": "pass",
+      "run": "pass"
+    },
+    {
+      "name": "settings_test",
+      "build": "pass",
+      "run": "pass"
+    }
+  ],
+  "linux_builds": [
+    {
+      "architecture": "aarch64",
+      "target": "aarch64-linux-gnu.2.28",
+      "compile": "pass",
+      "elf_inspection": "pass",
+      "runtime_tested": false
+    },
+    {
+      "architecture": "armv7",
+      "target": "arm-linux-gnueabihf.2.28 -mcpu=generic+v7a+vfp3d16",
+      "compile": "pass",
+      "elf_inspection": "pass",
+      "runtime_tested": false
+    },
+    {
+      "architecture": "x86_64",
+      "target": "x86_64-linux-gnu.2.28",
+      "compile": "pass",
+      "elf_inspection": "pass",
+      "runtime_tested": false
+    }
+  ],
+  "examples": [
+    "profile_stream",
+    "sensor_control",
+    "sensor_settings",
+    "configure_sensor"
+  ],
+  "source_sha256": {
+    "examples/configure_sensor.cpp": "b27649097f564afbba5e0fca345de0060cb72268b19fc0caed7769212e6781db",
+    "examples/profile_stream.cpp": "e4b7a809f1c6f362c9311308154ed23600a0f585d6c40bbb52a672e0d1069c79",
+    "examples/sensor_control.cpp": "06b69a371ea0288204f8a1578effc5d7c46b7984bb4c1d66f86571d81292cdae",
+    "examples/sensor_settings.cpp": "6c5666d408629d734474ac403839d4a2ed6e643dd458be06f356a2933b4927b8",
+    "include/spor/control.hpp": "e1b7b8bb6b938acec40c41c260b0475927b0b7c7f90f81899dff537d105d6889",
+    "include/spor/detail/json.hpp": "89319032e876eea7213385823ff60de628213c1e5f5a9e5a1031454390a8d247",
+    "include/spor/detail/tcp.hpp": "a49f649b0691e47a64724cbdd26dd6d17ef2bdf6b95db44faa0b9b1124ccef2a",
+    "include/spor/profile.hpp": "68a249be0ae8e02a9127fa21e63aaba1c4ff1c0d74819b3589d9898294c7bdc9",
+    "include/spor/settings.hpp": "d67ed6ed81af9cc6937e43d7d1ac2aaec2db98a49cce6f96dc5ed69396801708",
+    "include/spor/stream.hpp": "6108caefa0eeb6bfe24bc396603ddfb10d7e0e59da7dbfa6be6593ed00fec808",
+    "include/spor/ui.hpp": "95bda72eb25274148987ac04d5875df56b9ee4be7cedf87e840c3d222f7cb95b",
+    "src/control.cpp": "e698df2ea2ad5a680611f64e3478651e8df126a6b0d9d1a2a1aed45e053a954b",
+    "src/json.cpp": "ee2147a53b0d4b5df8c07cf064bb3dc3f99c916e6f6af84a9fe4fe2d7810b39b",
+    "src/profile.cpp": "598c5a5f41e3175e6b6d72c9d75e9dafdee90e8718b7821418f02432a44ec185",
+    "src/settings.cpp": "520903a9142bd0dce3c4274f0f87f731ddb5be44fb762d317f04e70c32b797f9",
+    "src/stream.cpp": "24a65b0f6bb69e46f6df5af441a320687d706ca3a987eb1b5e73cd024d8b1b04",
+    "src/ui.cpp": "edd16a9c5e845d0c2b43b0c2f60b669e6bde9a854963212166f1eb70893e0773"
+  },
+  "hardware_validation": "See VALIDATION.md for live tests and boundaries."
+}

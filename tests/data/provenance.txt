@@ -1,0 +1,43 @@
+Locally acquired protocol regression fixture, 2026-10-20, authorized sensor 192.168.80.8.
+Source capture: work/captures/stream-start/001-flags-02.bin.
+A complete ZeroMQ application payload, with ZMTP framing removed.
+Protocol version 2.6.0.2; legacy profile GUID AB7AB0CB-75CB-47B6-8F5F-842A4F964621.
+Frame 1, raw timestamp 210839504, encoder 0; one top uniform profile of 4286 points.
+X resolution 0.102; Z scale 1/120; X start -216.5; final X 220.57.
+All raw Z samples are 32000 (invalid). This proves framing/count preservation and
+invalid-sample handling, but does not validate physical Z calibration.
+No vendor executable code is included in this fixture.
+
+Finite-point fixture: profile-finite-v2.6.0.2.bin.
+Source capture: work/captures/stream-target/006-flags-02.bin, after the user
+placed a target in view. Same sensor and protocol, captured 2026-10-20.
+Frame 6, raw timestamp 647304192, encoder 0; 4286 uniform top-profile points.
+Ten points have valid Z, at zero-based indices:
+1421,1422,1574,1575,1912,1922,1947,2046,2249,2574.
+Raw signed BE int16 Z values, independently inspected:
+29100,29110,29128,29128,29099,29107,29102,29067,28996,28792.
+Physical values use Z=raw/120 and X=-216.5+index*0.102.
+The other 4276 points retain the invalid sentinel. The tests assert all ten
+finite coordinates and preserve the full profile length.
+
+Independent official-frontend comparison used the separately captured JSON
+work/captures/frontend-target/port-35941-002-flags-03.bin.
+Its uniform profile also has 4286 points, start=-216.5, step=0.102,
+resolution_z=1/120 and translations 0. Its sole valid sample is index 1671,
+Z=242.825 (X=-46.058 from the frontend's start/step metadata).
+This was a different acquisition: no matching frame identifier is available
+in that frontend message. The matching scales, dimensions, invalid sentinel,
+and roughly 240-243 Z range corroborate interpretation, not exact pointwise
+agreement or metrological calibration.
+
+Brightness fixture: profile-brightness-v2.6.0.2.bin.
+Source capture: work/brightness/wire/001.bin, same authorized sensor/protocol,
+captured 2026-10-20 after Collect intensity was enabled, with Normally laser
+timing and power 80. Complete 13,010-byte application payload, ZMTP removed.
+Frame 1, raw timestamp 1522901096, encoder 0; 4286 uniform top-profile points.
+All 4286 brightness bytes are present. Seven valid X/Z samples have brightness
+18,19,19,19,20,22,20 in increasing sample-index order; the other 4279 samples
+have invalid Z and zero brightness. Their raw Z values are independently checked
+in profile_test.cpp along with exact indices and all frame/profile metadata.
+SHA256: 58a3091bd59ade489b615d2e5fee2e00428d8c55b4c649e24b16d468dedf5684.
+This validates actual wire-level X/Z/intensity pairing, not physical calibration.
