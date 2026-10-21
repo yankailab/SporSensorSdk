@@ -1,19 +1,49 @@
 cmake_minimum_required(VERSION 3.16)
 project(spor_sensor_sdk LANGUAGES CXX)
 
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+option(BUILD_SHARED_LIBS "Build shared libraries instead of static libraries" ON)
+
 add_library(spor_sensor src/control.cpp src/profile.cpp src/stream.cpp src/json.cpp src/ui.cpp src/settings.cpp)
-target_include_directories(spor_sensor PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+add_library(SporSensorSDK::spor_sensor ALIAS spor_sensor)
+target_include_directories(spor_sensor PUBLIC
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 target_compile_features(spor_sensor PUBLIC cxx_std_17)
 find_package(Threads REQUIRED)
 target_link_libraries(spor_sensor PUBLIC Threads::Threads)
 if(WIN32)
     target_link_libraries(spor_sensor PUBLIC ws2_32)
+    set_target_properties(spor_sensor PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 endif()
 if(MSVC)
     target_compile_options(spor_sensor PRIVATE /W4 /permissive-)
 else()
     target_compile_options(spor_sensor PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+
+install(TARGETS spor_sensor
+    EXPORT SporSensorSDKTargets
+    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+install(DIRECTORY include/spor
+    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
+    FILES_MATCHING PATTERN "*.hpp")
+
+set(SporSensorSDK_INSTALL_CMAKEDIR "${CMAKE_INSTALL_LIBDIR}/cmake/SporSensorSDK")
+configure_package_config_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/SporSensorSDKConfig.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/SporSensorSDKConfig.cmake"
+    INSTALL_DESTINATION "${SporSensorSDK_INSTALL_CMAKEDIR}")
+install(EXPORT SporSensorSDKTargets
+    FILE SporSensorSDKTargets.cmake
+    NAMESPACE SporSensorSDK::
+    DESTINATION "${SporSensorSDK_INSTALL_CMAKEDIR}")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/SporSensorSDKConfig.cmake"
+    DESTINATION "${SporSensorSDK_INSTALL_CMAKEDIR}")
 
 add_executable(sensor_control examples/sensor_control.cpp)
 target_link_libraries(sensor_control PRIVATE spor_sensor)

@@ -40,6 +40,42 @@ Ubuntu x86-64 uses the same source and build commands. Build natively for your
 OS; the vendor's x86-64 `.so` is neither used nor copied into this project.
 See [VALIDATION.md](VALIDATION.md) for the tested platform and feature boundaries.
 
+## Install and use the SDK library
+
+The default build produces the shared library `libspor_sensor.so` on Linux, along
+with the examples and tests. To use Make and install the library, headers, and
+CMake package into the default system prefix (`/usr/local` on Linux):
+
+```sh
+cmake -S . -B build-install -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+cd build-install
+make
+sudo make install
+```
+
+Headers are installed under `/usr/local/include/spor`, and the library and CMake
+package under the platform's library directory (usually `/usr/local/lib`, with
+the package in `cmake/SporSensorSDK` beneath it). Set `CMAKE_INSTALL_PREFIX` when
+configuring to choose another prefix. Set `-DBUILD_SHARED_LIBS=OFF` to build a static
+library instead (`libspor_sensor.a` on Linux). For an existing build directory
+configured for static libraries, pass `-DBUILD_SHARED_LIBS=ON` when reconfiguring.
+
+Other CMake projects can then use:
+
+```cmake
+cmake_minimum_required(VERSION 3.16)
+project(my_app LANGUAGES CXX)
+
+find_package(SporSensorSDK CONFIG REQUIRED)
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE SporSensorSDK::spor_sensor)
+```
+
+The imported target supplies the include directory, C++17 requirement, and system
+dependencies. Include headers as, for example, `#include <spor/control.hpp>`.
+For a custom installation prefix, configure the consuming project with
+`-DCMAKE_PREFIX_PATH=/path/to/prefix`.
+
 ## Sensor preparation
 
 Connect by wired Ethernet. Give the Pi a unique address on `192.168.80.0/24`,
@@ -555,3 +591,7 @@ sensor; transport tests use loopback mocks.
 The implementation is an interoperability subset, not a replacement for every
 feature in SLK. Image streaming, firmware updates, calibration, job editing,
 and measurement-tool configuration are outside this implementation.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
